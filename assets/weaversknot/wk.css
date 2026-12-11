@@ -1,0 +1,100 @@
+/* The Weaver's Knot: coming-soon page.
+   Builds on the shared Nightglass theme (styles.css) and swaps the cyan accent
+   for amber thread light, the game's own palette. */
+
+body.wk {
+  --accent: #f6b94c;
+  --accent-hi: #ffd98a;
+  --accent-glow: rgba(246, 185, 76, 0.35);
+  --vex: #ff5a6e;
+  --ink: #b7a6ff;
+  --rim-hi: rgba(246, 185, 76, 0.45);
+  background:
+    radial-gradient(110% 70% at 50% -10%, #2a1d3f 0%, rgba(18, 12, 34, 0.6) 45%, transparent 75%),
+    linear-gradient(180deg, #0b0718 0%, #05030c 60%);
+  background-color: #05030c;
+}
+
+.wk .btn-primary {
+  color: #1a0f02;
+  background: linear-gradient(180deg, #ffe2a3 0%, #f6b94c 55%, #d98f22 100%);
+  box-shadow: 0 0 0 1px rgba(255, 226, 163, 0.5) inset, 0 10px 30px var(--accent-glow);
+}
+.wk .btn-primary:hover { box-shadow: 0 0 0 1px rgba(255, 226, 163, 0.75) inset, 0 14px 40px rgba(246, 185, 76, 0.5); }
+.wk .chip.live { color: #1a0f02; background: var(--accent); border-color: var(--accent); }
+.wk .card .icon { background: rgba(246, 185, 76, 0.1); border-color: rgba(246, 185, 76, 0.35); }
+.wk .cta-card {
+  background: radial-gradient(80% 120% at 50% 0%, rgba(246, 185, 76, 0.16), transparent 60%), #110b22;
+  border-color: rgba(246, 185, 76, 0.3);
+}
+.wk .ticks li::before { background: #3a2508; }
+
+/* ── Title lockup ─────────────────────────────────────────────────────── */
+.wk-title {
+  font-family: var(--font-display); font-weight: 800; line-height: 1.02;
+  font-size: clamp(40px, 8.4vw, 80px); letter-spacing: -0.5px;
+}
+.wk-title .the { display: block; font-size: 0.32em; letter-spacing: 0.5em; color: var(--text-2); margin-bottom: 0.35em; }
+.wk-title .knot { color: var(--accent); text-shadow: 0 0 34px var(--accent-glow); }
+
+/* ── Hero web (canvas) ────────────────────────────────────────────────── */
+.web-stage {
+  position: relative; aspect-ratio: 1 / 1; border-radius: 32px; overflow: hidden;
+  background: radial-gradient(70% 70% at 50% 45%, #22163a 0%, #0d0820 60%, #05030c 100%);
+  border: 1px solid rgba(183, 166, 255, 0.22);
+  box-shadow: 0 0 90px rgba(246, 185, 76, 0.12), 0 30px 80px rgba(0, 0, 3, 0.6);
+}
+.web-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.web-stage .caption {
+  position: absolute; left: 0; right: 0; bottom: 18px; text-align: center;
+  font-family: var(--font-display); font-weight: 700; letter-spacing: 3px; font-size: 11px; color: var(--text-2);
+}
+
+/* ── Playable knot ────────────────────────────────────────────────────── */
+.knot-panel { padding: 22px; display: grid; gap: 16px; justify-items: center; }
+@media (min-width: 640px) { .knot-panel { padding: 30px; } }
+.knot-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.knot-dots { display: flex; gap: 8px; }
+.knot-dots span {
+  width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(246, 185, 76, 0.45);
+}
+.knot-dots span.done { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+.knot-dots span.now { border-color: var(--accent); }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; cursor: pointer;
+  background: var(--panel); border: 1px solid var(--rim); color: var(--text-2);
+}
+.icon-btn:hover { color: var(--accent); border-color: var(--rim-hi); }
+.icon-btn svg { width: 20px; height: 20px; }
+#knot {
+  width: min(100%, 420px); aspect-ratio: 1 / 1; touch-action: none; user-select: none; -webkit-user-select: none;
+  border-radius: 24px; background: radial-gradient(80% 80% at 50% 40%, #1d1433, #0b0718);
+  border: 1px solid rgba(183, 166, 255, 0.2);
+}
+#knot:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.knot-status { min-height: 1.6em; text-align: center; color: var(--text-2); font-weight: 500; }
+.knot-status.win { color: var(--accent); }
+.knot-done { text-align: center; display: grid; gap: 14px; justify-items: center; }
+.knot-done[hidden] { display: none; }
+
+/* ── Characters ───────────────────────────────────────────────────────── */
+.char { padding: 26px; display: grid; gap: 12px; }
+.char .emblem {
+  width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center;
+  border: 1px solid var(--c); color: var(--c);
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--c) 30%, transparent);
+}
+.char .emblem svg { width: 36px; height: 36px; }
+.char .role { font-family: var(--font-display); font-size: 10px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--c); }
+.char p { color: var(--text-2); }
+
+/* ── Tool chips ───────────────────────────────────────────────────────── */
+.tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.tool {
+  display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--rim); color: var(--text);
+  font-weight: 600; font-size: 14px;
+}
+.tool small { color: var(--text-3); font-weight: 500; }
+.tool.locked { border-style: dashed; color: var(--text-3); }
