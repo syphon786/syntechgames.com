@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get WordSurge: free on iPhone and Android</title>
+  <meta name="description" content="WordSurge, the falling-letter word game. Free on the App Store and Google Play.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#03030d">
+  <meta property="og:title" content="Get WordSurge: free on iPhone and Android">
+  <meta property="og:description" content="Falling letters, eight-way words, weekly seasons and 240 achievements.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://syntechgames.com/get">
+  <meta property="og:image" content="https://syntechgames.com/assets/wordsurge/feature-graphic.jpg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/wordsurge/icon-180.png">
+  <script>
+    // Short link for social posts (syntechgames.com/get): sends each phone
+    // straight to its store. ?s=tiktok (or youtube, instagram, …) is passed to
+    // Google Play as the install referrer, so Play Console shows where installs
+    // came from. Computers, and anything the script can't tell, see the page below.
+    (function () {
+      var APP_STORE = 'https://apps.apple.com/app/id6834417517';
+      var PLAY = 'https://play.google.com/store/apps/details?id=com.syntech.wordsurge';
+      var ua = navigator.userAgent || '';
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var android = /Android/.test(ua);
+      var source = (new URLSearchParams(location.search).get('s') || 'social').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30) || 'social';
+      var play = PLAY + '&referrer=' + encodeURIComponent('utm_source=' + source + '&utm_medium=social&utm_campaign=get_link');
+      window.WS_LINKS = { appStore: APP_STORE, play: play };
+      if (ios) location.replace(APP_STORE);
+      else if (android) location.replace(play);
+    })();
+  </script>
+  <style>
+    :root { --bg: #03030d; --panel: #0b0c24; --text: #ffffff; --muted: #c9d0ee; --accent: #40e2f3; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 16px;
+      background: radial-gradient(110% 70% at 50% 30%, #1a1f4a 0%, var(--panel) 55%, var(--bg) 100%);
+      color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-align: center; }
+    main { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 0 48px rgba(64, 226, 243, 0.45); }
+    h1 { margin: 6px 0 0; font-size: 30px; letter-spacing: 1px; }
+    p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.4; }
+    .btn { display: block; width: 100%; padding: 16px 20px; border-radius: 999px; font-size: 18px; font-weight: 700; text-decoration: none; }
+    .primary { background: var(--accent); color: var(--bg); box-shadow: 0 0 36px rgba(64, 226, 243, 0.45); }
+    .ghost { border: 2px solid rgba(64, 226, 243, 0.6); color: var(--text); }
+    .small { font-size: 14px; }
+    .small a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/assets/wordsurge/icon-180.png" alt="WordSurge icon" width="112" height="112">
+    <h1>WORDSURGE</h1>
+    <p>Falling letters. Fast words. Surge. Free on iPhone and Android.</p>
+    <a id="ios" class="btn primary" href="https://apps.apple.com/app/id6834417517">Download on the App Store</a>
+    <a id="android" class="btn ghost" href="https://play.google.com/store/apps/details?id=com.syntech.wordsurge">Get it on Google Play</a>
+    <p class="small"><a href="/wordsurge">More about WordSurge</a></p>
+  </main>
+  <script>
+    // Buttons carry the same referrer as the redirect; on a phone, put its store first.
+    if (window.WS_LINKS) {
+      var ios = document.getElementById('ios'), android = document.getElementById('android');
+      android.href = window.WS_LINKS.play;
+      if (/Android/.test(navigator.userAgent)) {
+        android.className = 'btn primary'; ios.className = 'btn ghost';
+        ios.parentNode.insertBefore(android, ios);
+      }
+    }
+  </script>
+</body>
+</html>
